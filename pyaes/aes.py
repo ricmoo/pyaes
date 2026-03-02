@@ -376,7 +376,7 @@ class AESModeOfOperationCBC(AESBlockModeOfOperation):
 
     def __init__(self, key, iv = None):
         if iv is None:
-            self._last_cipherblock = [ 0 ] * 16
+            raise ValueError("Missing IV parameter. This is a security problem, see https://github.com/ricmoo/pyaes/issues/56.")
         elif len(iv) != 16:
             raise ValueError('initialization vector must be 16 bytes')
         else:
@@ -423,7 +423,7 @@ class AESModeOfOperationCFB(AESSegmentModeOfOperation):
         if segment_size == 0: segment_size = 1
 
         if iv is None:
-            self._shift_register = [ 0 ] * 16
+            raise ValueError("Missing IV parameter. This is a security problem, see https://github.com/ricmoo/pyaes/issues/56.")
         elif len(iv) != 16:
             raise ValueError('initialization vector must be 16 bytes')
         else:
@@ -495,7 +495,7 @@ class AESModeOfOperationOFB(AESStreamModeOfOperation):
 
     def __init__(self, key, iv = None):
         if iv is None:
-            self._last_precipherblock = [ 0 ] * 16
+            raise ValueError("Missing IV parameter. This is a security problem, see https://github.com/ricmoo/pyaes/issues/56.")
         elif len(iv) != 16:
             raise ValueError('initialization vector must be 16 bytes')
         else:
